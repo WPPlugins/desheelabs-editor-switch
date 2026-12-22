@@ -2,13 +2,14 @@
 /**
  * Plugin Name: DesheeLabs Editor Switch
  * Plugin URI: https://wordpress.org/plugins/desheelabs-editor-switch/
- * Description: Switch between Classic and Block Editor with advanced control options.
- * Version: 1.3.0
+ * Description: Manage Classic and Block Editor preferences with advanced post type, role, and individual content controls.
+ * Version: 1.5.2
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Author: DesheeLabs
  * Author URI: https://profiles.wordpress.org/desheelabs/
  * License: GPL2
+ * Domain Path: /languages
  * Text Domain: desheelabs-editor-switch
  */
 

@@ -25,12 +25,14 @@ function desheelabs_editor_switch_tools_notice() {
     delete_transient( $key );
     if ( 'imported' === $notice ) {
         $message = __( 'Settings imported successfully.', 'desheelabs-editor-switch' );
+    } elseif ( 'log_cleared' === $notice ) {
+        $message = __( 'Activity log cleared.', 'desheelabs-editor-switch' );
     } elseif ( 'reset' === $notice ) {
         $message = __( 'Global settings reset successfully. Post overrides were preserved.', 'desheelabs-editor-switch' );
     } else {
         $message = __( 'Settings were not changed. Check the JSON format and confirm the action.', 'desheelabs-editor-switch' );
     }
-    printf( '<div class="notice %1$s is-dismissible"><p>%2$s</p></div>', esc_attr( in_array( $notice, array( 'imported', 'reset' ), true ) ? 'notice-success' : 'notice-error' ), esc_html( $message ) );
+    printf( '<div class="notice %1$s is-dismissible"><p>%2$s</p></div>', esc_attr( in_array( $notice, array( 'imported', 'reset', 'log_cleared' ), true ) ? 'notice-success' : 'notice-error' ), esc_html( $message ) );
 }
 
 function desheelabs_editor_switch_export() {
@@ -39,7 +41,7 @@ function desheelabs_editor_switch_export() {
     header( 'Content-Disposition: attachment; filename="desheelabs-editor-switch-settings.json"' );
     wp_send_json( array(
         'format' => 'desheelabs-editor-switch',
-        'schema' => 2,
+        'schema' => 3,
         'settings' => desheelabs_editor_switch_settings_snapshot(),
     ) );
 }
@@ -52,12 +54,15 @@ add_action( 'admin_post_desheelabs_editor_export', 'desheelabs_editor_switch_exp
 function desheelabs_editor_switch_validate_import( $data ) {
     $defaults = desheelabs_editor_switch_option_defaults();
     if ( ! is_array( $data ) || ! isset( $data['format'], $data['schema'], $data['settings'] ) ||
-        'desheelabs-editor-switch' !== $data['format'] || ! in_array( $data['schema'], array( 1, 2 ), true ) ||
+        'desheelabs-editor-switch' !== $data['format'] || ! in_array( $data['schema'], array( 1, 2, 3 ), true ) ||
         ! is_array( $data['settings'] ) ) {
         return false;
     }
     if ( 1 === $data['schema'] && ! array_key_exists( 'desheelabs_editor_widgets_mode', $data['settings'] ) ) {
         $data['settings']['desheelabs_editor_widgets_mode'] = 'inherit';
+    }
+    if ( $data['schema'] < 3 && ! array_key_exists( 'desheelabs_editor_audit_enabled', $data['settings'] ) ) {
+        $data['settings']['desheelabs_editor_audit_enabled'] = 0;
     }
     if ( count( $defaults ) !== count( $data['settings'] ) ) {
         return false;

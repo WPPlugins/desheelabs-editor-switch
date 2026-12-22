@@ -4,18 +4,23 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 function desheelabs_editor_switch_uninstall_site() {
+    global $wpdb;
     $options = array(
         'desheelabs_editor_status',
         'desheelabs_editor_allow_user_switch',
         'desheelabs_editor_optimize_block_css',
         'desheelabs_editor_wc_smart_mode',
         'desheelabs_editor_widgets_mode',
+        'desheelabs_editor_audit_enabled',
+        'desheelabs_editor_audit_log',
         'desheelabs_editor_role_rules',
         'desheelabs_editor_post_type_status',
     );
     foreach ( $options as $option_name ) {
         delete_option( $option_name );
     }
+    delete_metadata( 'user', 0, $wpdb->get_blog_prefix() . 'desheelabs_editor_preference', '', true );
+    delete_metadata( 'user', 0, $wpdb->get_blog_prefix() . 'desheelabs_editor_last_choice', '', true );
     delete_post_meta_by_key( '_desheelabs_editor_override' );
 }
 

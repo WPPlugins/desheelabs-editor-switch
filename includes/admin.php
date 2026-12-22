@@ -18,8 +18,8 @@ function desheelabs_editor_switch_admin_assets( $hook ) {
     if ( 'settings_page_desheelabs-editor' !== $hook ) {
         return;
     }
-    wp_enqueue_style( 'desheelabs-editor-switch-admin', plugins_url( 'assets/admin.css', dirname( __DIR__ ) . '/desheelabs-editor-switch.php' ), array(), '1.3.0' );
-    wp_enqueue_script( 'desheelabs-editor-switch-admin', plugins_url( 'assets/admin.js', dirname( __DIR__ ) . '/desheelabs-editor-switch.php' ), array(), '1.3.0', true );
+    wp_enqueue_style( 'desheelabs-editor-switch-admin', plugins_url( 'assets/admin.css', dirname( __DIR__ ) . '/desheelabs-editor-switch.php' ), array(), '1.5.2' );
+    wp_enqueue_script( 'desheelabs-editor-switch-admin', plugins_url( 'assets/admin.js', dirname( __DIR__ ) . '/desheelabs-editor-switch.php' ), array(), '1.5.2', true );
     wp_localize_script( 'desheelabs-editor-switch-admin', 'desheeLabsEditorStrings', array(
         'classic' => __( 'Classic Editor', 'desheelabs-editor-switch' ),
         'block' => __( 'Block Editor', 'desheelabs-editor-switch' ),
@@ -27,11 +27,15 @@ function desheelabs_editor_switch_admin_assets( $hook ) {
         'temporary' => __( 'Temporary switch', 'desheelabs-editor-switch' ),
         'post' => __( 'Per-post override', 'desheelabs-editor-switch' ),
         'role' => __( 'Role rule', 'desheelabs-editor-switch' ),
+        'personal' => __( 'Personal preference', 'desheelabs-editor-switch' ),
+        'preset' => __( 'Preset staged. Review and save to apply.', 'desheelabs-editor-switch' ),
         'woo' => __( 'WooCommerce smart mode', 'desheelabs-editor-switch' ),
         'type' => __( 'Post type preference', 'desheelabs-editor-switch' ),
         'default' => __( 'WordPress default', 'desheelabs-editor-switch' ),
         'unsaved' => __( 'Unsaved changes', 'desheelabs-editor-switch' ),
         'saved' => __( 'No unsaved changes', 'desheelabs-editor-switch' ),
+        'lightMode' => __( 'Light mode', 'desheelabs-editor-switch' ),
+        'darkMode' => __( 'Dark mode', 'desheelabs-editor-switch' ),
     ) );
 }
 add_action( 'admin_enqueue_scripts', 'desheelabs_editor_switch_admin_assets' );
@@ -43,6 +47,7 @@ function desheelabs_editor_switch_option_defaults() {
         'desheelabs_editor_optimize_block_css' => 0,
         'desheelabs_editor_wc_smart_mode' => 0,
         'desheelabs_editor_widgets_mode' => 'inherit',
+        'desheelabs_editor_audit_enabled' => 0,
         'desheelabs_editor_role_rules' => array(),
         'desheelabs_editor_post_type_status' => array(),
     );
@@ -145,20 +150,48 @@ function desheelabs_editor_switch_settings_page() {
     $type_rules = $s['desheelabs_editor_post_type_status'];
     ?>
     <div class="wrap desheelabs-editor-wrap">
-        <h1><?php esc_html_e( 'DesheeLabs Editor Switch', 'desheelabs-editor-switch' ); ?></h1>
-        <?php settings_errors(); ?>
+        <div class="desheelabs-titlebar"><h1><span class="desheelabs-title-icon dashicons dashicons-leftright" aria-hidden="true"></span><span><?php esc_html_e( 'DesheeLabs Editor Switch', 'desheelabs-editor-switch' ); ?></span><span class="desheelabs-version">v1.5.2</span></h1>
+            <button type="button" id="desheelabs-theme-toggle" class="button" aria-pressed="false" hidden><span class="dashicons dashicons-lightbulb" aria-hidden="true"></span> <span id="desheelabs-theme-text"><?php esc_html_e( 'Dark mode', 'desheelabs-editor-switch' ); ?></span></button>
+        </div>
+        <?php // WordPress options-head.php already renders Settings API notices. ?>
         <?php desheelabs_editor_switch_tools_notice(); ?>
-        <div class="desheelabs-hero" id="desheelabs-overview">
+        <div class="desheelabs-layout">
+            <nav class="desheelabs-nav" aria-label="<?php esc_attr_e( 'Editor settings navigation', 'desheelabs-editor-switch' ); ?>">
+                <button type="button" class="desheelabs-nav-toggle" id="desheelabs-nav-toggle" aria-controls="desheelabs-nav-items" aria-expanded="false" hidden>
+                    <span class="desheelabs-nav-toggle-main"><span class="dashicons dashicons-menu" aria-hidden="true"></span><span><?php esc_html_e( 'Menu', 'desheelabs-editor-switch' ); ?></span></span>
+                    <span class="desheelabs-nav-current" id="desheelabs-nav-current"><?php esc_html_e( 'Overview', 'desheelabs-editor-switch' ); ?></span>
+                    <span class="dashicons dashicons-arrow-down-alt2 desheelabs-nav-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="desheelabs-nav-items" id="desheelabs-nav-items">
+                <span class="desheelabs-nav-heading"><?php esc_html_e( 'Workspace', 'desheelabs-editor-switch' ); ?></span>
+                <a href="#desheelabs-overview"><span class="dashicons dashicons-dashboard" aria-hidden="true"></span><?php esc_html_e( 'Overview', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-editor-rules"><span class="dashicons dashicons-edit" aria-hidden="true"></span><?php esc_html_e( 'Editor rules', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-types"><span class="dashicons dashicons-admin-post" aria-hidden="true"></span><?php esc_html_e( 'Post types', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-roles"><span class="dashicons dashicons-admin-users" aria-hidden="true"></span><?php esc_html_e( 'User roles', 'desheelabs-editor-switch' ); ?></a>
+                <span class="desheelabs-nav-heading"><?php esc_html_e( 'Management', 'desheelabs-editor-switch' ); ?></span>
+                <a href="#desheelabs-personal"><span class="dashicons dashicons-admin-users" aria-hidden="true"></span><?php esc_html_e( 'User preferences', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-bulk"><span class="dashicons dashicons-list-view" aria-hidden="true"></span><?php esc_html_e( 'Bulk management', 'desheelabs-editor-switch' ); ?></a>
+                <span class="desheelabs-nav-heading"><?php esc_html_e( 'Tools', 'desheelabs-editor-switch' ); ?></span>
+                <a href="#desheelabs-diagnostics"><span class="dashicons dashicons-shield" aria-hidden="true"></span><?php esc_html_e( 'Compatibility', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-performance"><span class="dashicons dashicons-performance" aria-hidden="true"></span><?php esc_html_e( 'Performance', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-preview"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><?php esc_html_e( 'Rule simulator', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-activity"><span class="dashicons dashicons-backup" aria-hidden="true"></span><?php esc_html_e( 'Activity log', 'desheelabs-editor-switch' ); ?></a>
+                <a href="#desheelabs-backup"><span class="dashicons dashicons-database" aria-hidden="true"></span><?php esc_html_e( 'Backup & reset', 'desheelabs-editor-switch' ); ?></a>
+                </div>
+            </nav>
+            <div class="desheelabs-content" id="desheelabs-content">
+                <section id="desheelabs-overview" class="desheelabs-overview">        <div class="desheelabs-hero">
             <div class="desheelabs-hero-content">
-                <div class="desheelabs-brand"><span class="dashicons dashicons-editor-code" aria-hidden="true"></span> DesheeLabs · 1.3.0</div>
-                <h2><?php esc_html_e( 'Editor workspace', 'desheelabs-editor-switch' ); ?></h2>
-                <p><?php esc_html_e( 'Choose how your team creates and edits content.', 'desheelabs-editor-switch' ); ?></p>
                 <span class="desheelabs-pill"><span class="desheelabs-dot"></span><?php echo $s['desheelabs_editor_status'] ? esc_html__( 'Classic preferred', 'desheelabs-editor-switch' ) : esc_html__( 'WordPress default', 'desheelabs-editor-switch' ); ?></span>
+                <h2><?php esc_html_e( 'Classic & Block Editor Control', 'desheelabs-editor-switch' ); ?></h2>
+                <p><?php esc_html_e( 'Choose how your team creates and edits content.', 'desheelabs-editor-switch' ); ?></p>
+                <div class="desheelabs-hero-actions">
+                    <a class="desheelabs-hero-action" href="#desheelabs-editor-rules"><?php esc_html_e( 'Editor rules', 'desheelabs-editor-switch' ); ?><span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span></a>
+                    <a class="desheelabs-hero-secondary" href="#desheelabs-diagnostics"><span class="dashicons dashicons-shield" aria-hidden="true"></span><?php esc_html_e( 'Compatibility', 'desheelabs-editor-switch' ); ?></a>
+                </div>
             </div>
             <div class="desheelabs-hero-art" aria-hidden="true">
-                <div class="desheelabs-window"><span class="dashicons dashicons-editor-kitchensink"></span><i></i><i></i><i></i></div>
-                <span class="dashicons dashicons-leftright desheelabs-swap"></span>
-                <div class="desheelabs-window blocks"><span class="dashicons dashicons-screenoptions"></span><i></i><i></i><i></i></div>
+                <img src="<?php echo esc_url( plugins_url( 'assets/editor-switch-hero.webp', dirname( __DIR__ ) . '/desheelabs-editor-switch.php' ) ); ?>" width="900" height="450" alt="" decoding="async">
             </div>
         </div>
         <div class="desheelabs-metrics">
@@ -167,23 +200,34 @@ function desheelabs_editor_switch_settings_page() {
             <div><span class="dashicons dashicons-lock" aria-hidden="true"></span><small><?php esc_html_e( 'Temporary switching', 'desheelabs-editor-switch' ); ?></small><strong><?php echo $s['desheelabs_editor_allow_user_switch'] ? esc_html__( 'Allowed', 'desheelabs-editor-switch' ) : esc_html__( 'Locked', 'desheelabs-editor-switch' ); ?></strong></div>
             <div><span class="dashicons dashicons-cart" aria-hidden="true"></span><small><?php esc_html_e( 'WooCommerce', 'desheelabs-editor-switch' ); ?></small><strong><?php echo class_exists( 'WooCommerce' ) || function_exists( 'WC' ) ? esc_html__( 'Detected', 'desheelabs-editor-switch' ) : esc_html__( 'Not active', 'desheelabs-editor-switch' ); ?></strong></div>
         </div>
-        <div class="desheelabs-layout">
-            <nav class="desheelabs-nav" aria-label="<?php esc_attr_e( 'Editor settings navigation', 'desheelabs-editor-switch' ); ?>">
-                <a href="#desheelabs-overview"><span class="dashicons dashicons-dashboard" aria-hidden="true"></span><?php esc_html_e( 'Overview', 'desheelabs-editor-switch' ); ?></a>
-                <a href="#desheelabs-editor-rules"><span class="dashicons dashicons-edit" aria-hidden="true"></span><?php esc_html_e( 'Editor rules', 'desheelabs-editor-switch' ); ?></a>
-                <a href="#desheelabs-types"><span class="dashicons dashicons-admin-post" aria-hidden="true"></span><?php esc_html_e( 'Post types', 'desheelabs-editor-switch' ); ?></a>
-                <a href="#desheelabs-roles"><span class="dashicons dashicons-admin-users" aria-hidden="true"></span><?php esc_html_e( 'User roles', 'desheelabs-editor-switch' ); ?></a>
-                <a href="#desheelabs-performance"><span class="dashicons dashicons-performance" aria-hidden="true"></span><?php esc_html_e( 'Performance', 'desheelabs-editor-switch' ); ?></a>
-                <a href="#desheelabs-preview"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><?php esc_html_e( 'Rule simulator', 'desheelabs-editor-switch' ); ?></a>
-                <a href="#desheelabs-backup"><span class="dashicons dashicons-database" aria-hidden="true"></span><?php esc_html_e( 'Backup & reset', 'desheelabs-editor-switch' ); ?></a>
-            </nav>
-            <div class="desheelabs-grid">
+
+        <section class="desheelabs-card desheelabs-quick">
+            <h2><?php esc_html_e( 'Quick actions', 'desheelabs-editor-switch' ); ?></h2>
+            <div class="desheelabs-quick-grid">
+                <a href="#desheelabs-roles"><span class="dashicons dashicons-admin-users" aria-hidden="true"></span><span><strong><?php esc_html_e( 'User roles', 'desheelabs-editor-switch' ); ?></strong><small><?php esc_html_e( 'Editor preference', 'desheelabs-editor-switch' ); ?></small></span><span class="dashicons dashicons-arrow-right-alt2 desheelabs-arrow" aria-hidden="true"></span></a>
+                <a href="#desheelabs-bulk"><span class="dashicons dashicons-list-view" aria-hidden="true"></span><span><strong><?php esc_html_e( 'Bulk management', 'desheelabs-editor-switch' ); ?></strong><small><?php esc_html_e( 'Editor rules', 'desheelabs-editor-switch' ); ?></small></span><span class="dashicons dashicons-arrow-right-alt2 desheelabs-arrow" aria-hidden="true"></span></a>
+                <a href="#desheelabs-preview"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span><strong><?php esc_html_e( 'Rule simulator', 'desheelabs-editor-switch' ); ?></strong><small><?php esc_html_e( 'Predicted editor', 'desheelabs-editor-switch' ); ?></small></span><span class="dashicons dashicons-arrow-right-alt2 desheelabs-arrow" aria-hidden="true"></span></a>
+                <a href="#desheelabs-backup"><span class="dashicons dashicons-database" aria-hidden="true"></span><span><strong><?php esc_html_e( 'Backup & reset', 'desheelabs-editor-switch' ); ?></strong><small><?php esc_html_e( 'Settings backup', 'desheelabs-editor-switch' ); ?></small></span><span class="dashicons dashicons-arrow-right-alt2 desheelabs-arrow" aria-hidden="true"></span></a>
+            </div>
+        </section>
+
+                </section>
+                <div class="desheelabs-grid" id="desheelabs-panel-grid">
             <form method="post" action="options.php" class="desheelabs-main" id="desheelabs-settings-form">
                 <?php settings_fields( 'desheelabs_editor_settings_group' ); ?>
+                <section class="desheelabs-card desheelabs-presets" id="desheelabs-presets" hidden>
+                    <h2><?php esc_html_e( 'Editor presets', 'desheelabs-editor-switch' ); ?></h2>
+                    <p><?php esc_html_e( 'Stage global preferences without changing saved role or post-specific overrides.', 'desheelabs-editor-switch' ); ?></p>
+                    <div class="desheelabs-preset-grid">
+                        <button type="button" data-preset="classic"><span class="dashicons dashicons-editor-kitchensink" aria-hidden="true"></span><strong><?php esc_html_e( 'Classic first', 'desheelabs-editor-switch' ); ?></strong><small><?php esc_html_e( 'Prefer Classic on supported post types.', 'desheelabs-editor-switch' ); ?></small></button>
+                        <button type="button" data-preset="block"><span class="dashicons dashicons-screenoptions" aria-hidden="true"></span><strong><?php esc_html_e( 'WordPress default', 'desheelabs-editor-switch' ); ?></strong><small><?php esc_html_e( 'Use core editor defaults.', 'desheelabs-editor-switch' ); ?></small></button>
+                        <button type="button" data-preset="choice"><span class="dashicons dashicons-leftright" aria-hidden="true"></span><strong><?php esc_html_e( 'Team choice', 'desheelabs-editor-switch' ); ?></strong><small><?php esc_html_e( 'Allow individual editor selection.', 'desheelabs-editor-switch' ); ?></small></button>
+                    </div>
+                </section>
                 <section class="desheelabs-card" id="desheelabs-editor-rules">
                     <h2><?php esc_html_e( 'Editor preference', 'desheelabs-editor-switch' ); ?></h2>
                     <?php desheelabs_editor_switch_toggle( 'desheelabs_editor_status', $s['desheelabs_editor_status'], __( 'Enable Classic Editor', 'desheelabs-editor-switch' ), __( 'Prefer Classic Editor unless a more specific rule applies.', 'desheelabs-editor-switch' ) ); ?>
-                    <?php desheelabs_editor_switch_toggle( 'desheelabs_editor_allow_user_switch', $s['desheelabs_editor_allow_user_switch'], __( 'Allow temporary editor switching', 'desheelabs-editor-switch' ), __( 'Show secure editor-switch links while editing content. Turn off to lock temporary switching.', 'desheelabs-editor-switch' ) ); ?>
+                    <?php desheelabs_editor_switch_toggle( 'desheelabs_editor_allow_user_switch', $s['desheelabs_editor_allow_user_switch'], __( 'Allow temporary editor switching', 'desheelabs-editor-switch' ), __( 'Show secure editor-switch links and personal preferences. Turn off to lock both.', 'desheelabs-editor-switch' ) ); ?>
                 </section>
                 <section class="desheelabs-card" id="desheelabs-types">
                     <h2><?php esc_html_e( 'Post types', 'desheelabs-editor-switch' ); ?></h2>
@@ -226,9 +270,28 @@ function desheelabs_editor_switch_settings_page() {
                         </select>
                     </label>
                 </section>
-                <div class="desheelabs-save"><span id="desheelabs-save-status" role="status"><?php esc_html_e( 'No unsaved changes', 'desheelabs-editor-switch' ); ?></span><?php submit_button( __( 'Save changes', 'desheelabs-editor-switch' ), 'primary', 'submit', false ); ?></div>
+                <section class="desheelabs-card" id="desheelabs-privacy">
+                    <h2><?php esc_html_e( 'Privacy & activity', 'desheelabs-editor-switch' ); ?></h2>
+                    <?php desheelabs_editor_switch_toggle( 'desheelabs_editor_audit_enabled', $s['desheelabs_editor_audit_enabled'], __( 'Enable local activity log', 'desheelabs-editor-switch' ), __( 'Store up to 50 settings-change and bulk-rule events on this site only.', 'desheelabs-editor-switch' ) ); ?>
+                </section>
             </form>
             <aside class="desheelabs-side">
+                <section class="desheelabs-card" id="desheelabs-personal">
+                    <h2><?php esc_html_e( 'User preferences', 'desheelabs-editor-switch' ); ?></h2>
+                    <p><?php esc_html_e( 'When individual switching is allowed, users can choose a personal editor or remember their last explicit switch in their own profile. Post and role rules take priority.', 'desheelabs-editor-switch' ); ?></p>
+                    <a class="button button-secondary" href="<?php echo esc_url( admin_url( 'profile.php' ) ); ?>"><?php esc_html_e( 'Open my profile', 'desheelabs-editor-switch' ); ?></a>
+                </section>
+                <section class="desheelabs-card" id="desheelabs-bulk">
+                    <h2><?php esc_html_e( 'Bulk management', 'desheelabs-editor-switch' ); ?></h2>
+                    <p><?php esc_html_e( 'Open a content list, select editable items, and choose an Editor rule from the Bulk actions menu. The Editor rule column shows the saved override.', 'desheelabs-editor-switch' ); ?></p>
+                    <div class="desheelabs-bulk-links">
+                    <?php foreach ( $types as $name => $type ) : ?>
+                        <?php if ( ! current_user_can( $type->cap->edit_posts ) ) { continue; } ?>
+                        <a class="button button-secondary" href="<?php echo esc_url( add_query_arg( 'post_type', $name, admin_url( 'edit.php' ) ) ); ?>"><?php echo esc_html( $type->labels->name ); ?></a>
+                    <?php endforeach; ?>
+                    </div>
+                </section>
+                <?php desheelabs_editor_switch_diagnostics_panel(); ?>
                 <section class="desheelabs-card desheelabs-simulator" id="desheelabs-preview" data-woocommerce="<?php echo class_exists( 'WooCommerce' ) || function_exists( 'WC' ) ? '1' : '0'; ?>">
                     <h2><?php esc_html_e( 'Rule simulator', 'desheelabs-editor-switch' ); ?></h2>
                     <p><?php esc_html_e( 'Preview the current form rules for a hypothetical single-role user. No content or settings are changed.', 'desheelabs-editor-switch' ); ?></p>
@@ -249,14 +312,17 @@ function desheelabs_editor_switch_settings_page() {
                     <select id="desheelabs-sim-post"><option value=""><?php esc_html_e( 'Inherit', 'desheelabs-editor-switch' ); ?></option><option value="classic"><?php esc_html_e( 'Classic', 'desheelabs-editor-switch' ); ?></option><option value="block"><?php esc_html_e( 'Block (if supported)', 'desheelabs-editor-switch' ); ?></option></select>
                     <label for="desheelabs-sim-temp"><?php esc_html_e( 'Temporary switch', 'desheelabs-editor-switch' ); ?></label>
                     <select id="desheelabs-sim-temp"><option value=""><?php esc_html_e( 'Inherit', 'desheelabs-editor-switch' ); ?></option><option value="classic"><?php esc_html_e( 'Classic', 'desheelabs-editor-switch' ); ?></option><option value="block"><?php esc_html_e( 'Block (if supported)', 'desheelabs-editor-switch' ); ?></option></select>
+                    <label for="desheelabs-sim-personal"><?php esc_html_e( 'Personal preference', 'desheelabs-editor-switch' ); ?></label>
+                    <select id="desheelabs-sim-personal"><option value=""><?php esc_html_e( 'Inherit', 'desheelabs-editor-switch' ); ?></option><option value="classic"><?php esc_html_e( 'Classic', 'desheelabs-editor-switch' ); ?></option><option value="block"><?php esc_html_e( 'Block (if supported)', 'desheelabs-editor-switch' ); ?></option></select>
                     <label class="desheelabs-confirm"><input type="checkbox" id="desheelabs-sim-compatible" checked> <?php esc_html_e( 'Block editor allowed by other plugins', 'desheelabs-editor-switch' ); ?></label>
                     <div class="desheelabs-result" role="status" aria-live="polite"><small><?php esc_html_e( 'Predicted editor', 'desheelabs-editor-switch' ); ?></small><strong id="desheelabs-sim-result">—</strong><span id="desheelabs-sim-reason"></span></div>
                 </section>
-                <section class="desheelabs-card">
+                <section class="desheelabs-card" id="desheelabs-priority">
                     <h2><?php esc_html_e( 'Rule priority', 'desheelabs-editor-switch' ); ?></h2>
-                    <ol><li><?php esc_html_e( 'WordPress and plugin compatibility', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'Temporary editor switch', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'Per-post override', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'User role', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'WooCommerce / post type preference', 'desheelabs-editor-switch' ); ?></li></ol>
+                    <ol><li><?php esc_html_e( 'WordPress and plugin compatibility', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'Temporary editor switch', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'Per-post override', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'User role', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'Personal preference', 'desheelabs-editor-switch' ); ?></li><li><?php esc_html_e( 'WooCommerce / post type preference', 'desheelabs-editor-switch' ); ?></li></ol>
                     <p><?php esc_html_e( 'Per-post overrides are available in the editor meta box and take effect when the editor is reopened.', 'desheelabs-editor-switch' ); ?></p>
                 </section>
+                <?php desheelabs_editor_switch_log_panel(); ?>
                 <section class="desheelabs-card" id="desheelabs-backup">
                     <h2><?php esc_html_e( 'Settings backup', 'desheelabs-editor-switch' ); ?></h2>
                     <p><?php esc_html_e( 'Export or restore global plugin settings. Individual post overrides are not included.', 'desheelabs-editor-switch' ); ?></p>
@@ -281,8 +347,28 @@ function desheelabs_editor_switch_settings_page() {
                     </form>
                 </section>
             </aside>
+                </div>
+                <div class="desheelabs-save">
+                    <span id="desheelabs-save-status" role="status"><?php esc_html_e( 'No unsaved changes', 'desheelabs-editor-switch' ); ?></span>
+                    <button type="submit" form="desheelabs-settings-form" class="button button-primary"><span class="dashicons dashicons-saved" aria-hidden="true"></span><?php esc_html_e( 'Save changes', 'desheelabs-editor-switch' ); ?></button>
+                </div>
             </div>
         </div>
+        <footer class="desheelabs-footer">
+            <div class="desheelabs-footer-brand">
+                <span class="desheelabs-footer-icon dashicons dashicons-leftright" aria-hidden="true"></span>
+                <div><strong>DesheeLabs</strong><span><?php esc_html_e( 'Developed by DesheeLabs', 'desheelabs-editor-switch' ); ?></span></div>
+            </div>
+            <nav class="desheelabs-footer-links" aria-label="<?php esc_attr_e( 'Plugin information and support', 'desheelabs-editor-switch' ); ?>">
+                <a href="https://profiles.wordpress.org/desheelabs/" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-admin-users" aria-hidden="true"></span><?php esc_html_e( 'Developer profile', 'desheelabs-editor-switch' ); ?></a>
+                <a href="https://wordpress.org/plugins/desheelabs-editor-switch/" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span><?php esc_html_e( 'Plugin page', 'desheelabs-editor-switch' ); ?></a>
+                <a href="https://wordpress.org/support/plugin/desheelabs-editor-switch/" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-sos" aria-hidden="true"></span><?php esc_html_e( 'Support', 'desheelabs-editor-switch' ); ?></a>
+                <a href="https://desheelabs.xyz/" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-admin-site" aria-hidden="true"></span><?php esc_html_e( 'Official website', 'desheelabs-editor-switch' ); ?></a>
+                <a href="mailto:desheelabs@gmail.com"><span class="dashicons dashicons-email" aria-hidden="true"></span>desheelabs@gmail.com</a>
+                <a href="https://wordpress.org/support/plugin/desheelabs-editor-switch/reviews/#new-post" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-star-empty" aria-hidden="true"></span><?php esc_html_e( 'Rate this plugin', 'desheelabs-editor-switch' ); ?></a>
+            </nav>
+            <div class="desheelabs-footer-bottom"><span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> DesheeLabs</span><span>GPLv2+ <span aria-hidden="true">·</span> v1.5.2</span></div>
+        </footer>
     </div>
     <?php
 }

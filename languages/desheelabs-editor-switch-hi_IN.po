@@ -1,0 +1,670 @@
+# Copyright (C) 2026 DesheeLabs
+# Distributed under GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DesheeLabs Editor Switch 1.5.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/desheelabs-editor-switch/\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: desheelabs-editor-switch\n"
+"Language: hi_IN\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: includes/advanced.php:282
+msgid "Active"
+msgstr "सक्रिय"
+
+#: includes/admin.php:178 includes/advanced.php:238
+msgid "Activity log"
+msgstr "गतिविधि लॉग"
+
+#: includes/tools.php:29
+msgid "Activity log cleared."
+msgstr "गतिविधि लॉग साफ़ हो गया।"
+
+#: includes/admin.php:224
+msgid "Allow individual editor selection."
+msgstr "व्यक्तिगत एडिटर चुनने की अनुमति दें।"
+
+#: includes/admin.php:230
+msgid "Allow temporary editor switching"
+msgstr "अस्थायी एडिटर स्विच की अनुमति दें"
+
+#: includes/admin.php:200
+msgid "Allowed"
+msgstr "अनुमति है"
+
+#: includes/admin.php:179 includes/admin.php:210
+msgid "Backup & reset"
+msgstr "बैकअप और रीसेट"
+
+#: includes/advanced.php:218
+msgid "Block"
+msgstr "ब्लॉक"
+
+#: includes/admin.php:253 includes/admin.php:312 includes/admin.php:314 includes/admin.php:316 includes/advanced.php:101 includes/advanced.php:37
+msgid "Block (if supported)"
+msgstr "ब्लॉक (यदि समर्थित हो)"
+
+#: includes/admin.php:25
+msgid "Block Editor"
+msgstr "ब्लॉक एडिटर"
+
+#: includes/admin.php:317
+msgid "Block editor allowed by other plugins"
+msgstr "अन्य प्लगइन ब्लॉक एडिटर की अनुमति देते हैं"
+
+#: includes/admin.php:26
+msgid "Block editor unavailable; WordPress decides the fallback."
+msgstr "ब्लॉक एडिटर उपलब्ध नहीं है; WordPress वैकल्पिक एडिटर तय करता है।"
+
+#: includes/advanced.php:244
+msgid "Bulk editor rules"
+msgstr "सामूहिक एडिटर नियम"
+
+#: includes/admin.php:173 includes/admin.php:208 includes/admin.php:285
+msgid "Bulk management"
+msgstr "सामूहिक प्रबंधन"
+
+#: includes/admin.php:187
+msgid "Choose how your team creates and edits content."
+msgstr "चुनें कि आपकी टीम सामग्री कैसे बनाती और संपादित करती है।"
+
+#: includes/admin.php:265
+msgid "Choose independently from the post editor preference."
+msgstr "पोस्ट एडिटर की पसंद से अलग चुनें।"
+
+#: includes/admin.php:234
+msgid "Choose where the Classic preference applies. Unchecked types use the WordPress default."
+msgstr "चुनें कि क्लासिक पसंद कहाँ लागू हो। अचयनित प्रकार WordPress की डिफ़ॉल्ट सेटिंग का उपयोग करते हैं।"
+
+#: includes/admin.php:252 includes/admin.php:312 includes/admin.php:314 includes/admin.php:316 includes/advanced.php:36 includes/advanced.php:99
+msgid "Classic"
+msgstr "क्लासिक"
+
+#: includes/admin.php:186
+msgid "Classic & Block Editor Control"
+msgstr "क्लासिक और ब्लॉक एडिटर नियंत्रण"
+
+#: includes/advanced.php:218
+msgid "Classic / other"
+msgstr "क्लासिक / अन्य"
+
+#: includes/admin.php:24
+msgid "Classic Editor"
+msgstr "क्लासिक एडिटर"
+
+#: includes/admin.php:222
+msgid "Classic first"
+msgstr "क्लासिक पहले"
+
+#: includes/admin.php:185
+msgid "Classic preferred"
+msgstr "क्लासिक को प्राथमिकता"
+
+#: includes/admin.php:268
+msgid "Classic widgets"
+msgstr "क्लासिक विजेट्स"
+
+#: includes/admin.php:445
+msgid "Clear Override"
+msgstr "ओवरराइड हटाएँ"
+
+#: includes/advanced.php:250
+msgid "Clear log"
+msgstr "लॉग साफ़ करें"
+
+#: includes/plugin-list.php:46
+msgid "Close"
+msgstr "बंद करें"
+
+#: includes/admin.php:175 includes/admin.php:190
+msgid "Compatibility"
+msgstr "संगतता"
+
+#: includes/advanced.php:214
+msgid "Compatibility & diagnostics"
+msgstr "संगतता और निदान"
+
+#: includes/admin.php:154 includes/admin.php:38
+msgid "Dark mode"
+msgstr "डार्क मोड"
+
+#: includes/plugin-list.php:32
+msgid "Deactivate DesheeLabs Editor Switch? Your saved settings will be retained."
+msgstr "DesheeLabs Editor Switch निष्क्रिय करें? आपकी सहेजी गई सेटिंग्स सुरक्षित रहेंगी।"
+
+#: includes/plugin-list.php:49
+msgid "Deactivate this plugin?"
+msgstr "इस प्लगइन को निष्क्रिय करें?"
+
+#: includes/advanced.php:30
+msgid "DesheeLabs Editor Preferences"
+msgstr "DesheeLabs एडिटर प्राथमिकताएँ"
+
+#: includes/admin.php:153 includes/admin.php:9 includes/advanced.php:258 includes/meta.php:18
+msgid "DesheeLabs Editor Switch"
+msgstr "DesheeLabs Editor Switch"
+
+#: includes/admin.php:8
+msgid "DesheeLabs Editor Switch Settings"
+msgstr "DesheeLabs Editor Switch सेटिंग्स"
+
+#: includes/advanced.php:277
+msgid "DesheeLabs Editor Switch — Network overview"
+msgstr "DesheeLabs Editor Switch — नेटवर्क अवलोकन"
+
+#: includes/admin.php:201
+msgid "Detected"
+msgstr "पता चला"
+
+#: includes/admin.php:360
+msgid "Developed by DesheeLabs"
+msgstr "DesheeLabs द्वारा विकसित"
+
+#: includes/admin.php:363
+msgid "Developer profile"
+msgstr "डेवलपर प्रोफ़ाइल"
+
+#: includes/advanced.php:228
+msgid "Diagnostics are local and do not send site data externally."
+msgstr "निदान स्थानीय है और साइट डेटा बाहर नहीं भेजता।"
+
+#: includes/admin.php:463
+msgid "Edit in Block (if supported)"
+msgstr "ब्लॉक में संपादित करें (यदि समर्थित हो)"
+
+#: includes/admin.php:463
+msgid "Edit in Classic"
+msgstr "क्लासिक में संपादित करें"
+
+#: includes/meta.php:32
+msgid "Editor Override"
+msgstr "एडिटर ओवरराइड"
+
+#: includes/admin.php:418
+msgid "Editor Switch"
+msgstr "एडिटर स्विच"
+
+#: includes/plugin-list.php:50
+msgid "Editor Switch will stop managing editor preferences. Your saved settings will be retained."
+msgstr "Editor Switch एडिटर प्राथमिकताओं का प्रबंधन बंद कर देगा। आपकी सहेजी गई सेटिंग्स सुरक्षित रहेंगी।"
+
+#: includes/admin.php:207 includes/admin.php:228
+msgid "Editor preference"
+msgstr "एडिटर की प्राथमिकता"
+
+#: includes/admin.php:219
+msgid "Editor presets"
+msgstr "एडिटर प्रीसेट"
+
+#: includes/advanced.php:89
+msgid "Editor rule"
+msgstr "एडिटर नियम"
+
+#: includes/advanced.php:109
+msgid "Editor rule: Block"
+msgstr "एडिटर नियम: ब्लॉक"
+
+#: includes/advanced.php:108
+msgid "Editor rule: Classic"
+msgstr "एडिटर नियम: क्लासिक"
+
+#: includes/advanced.php:110
+msgid "Editor rule: Inherit"
+msgstr "एडिटर नियम: विरासत"
+
+#: includes/admin.php:168 includes/admin.php:189 includes/admin.php:208
+msgid "Editor rules"
+msgstr "एडिटर नियम"
+
+#: includes/advanced.php:166
+msgid "Editor rules updated for %s items."
+msgstr "%s आइटम के एडिटर नियम अपडेट किए गए।"
+
+#: includes/admin.php:159
+msgid "Editor settings navigation"
+msgstr "एडिटर सेटिंग्स नेविगेशन"
+
+#: includes/admin.php:229
+msgid "Enable Classic Editor"
+msgstr "क्लासिक एडिटर सक्षम करें"
+
+#: includes/admin.php:298
+msgid "Enable JavaScript to use the rule simulator."
+msgstr "नियम सिमुलेटर के लिए JavaScript सक्षम करें।"
+
+#: includes/admin.php:275
+msgid "Enable local activity log"
+msgstr "स्थानीय गतिविधि लॉग सक्षम करें"
+
+#: includes/advanced.php:241
+msgid "Event"
+msgstr "घटना"
+
+#: includes/admin.php:332
+msgid "Export JSON"
+msgstr "JSON निर्यात करें"
+
+#: includes/admin.php:328
+msgid "Export or restore global plugin settings. Individual post overrides are not included."
+msgstr "वैश्विक प्लगइन सेटिंग्स निर्यात या बहाल करें। व्यक्तिगत पोस्ट ओवरराइड शामिल नहीं हैं।"
+
+#: includes/admin.php:267
+msgid "Follow global editor"
+msgstr "वैश्विक एडिटर का अनुसरण करें"
+
+#: includes/meta.php:36
+msgid "Force Block"
+msgstr "ब्लॉक को प्राथमिकता दें"
+
+#: includes/meta.php:35
+msgid "Force Classic"
+msgstr "क्लासिक को प्राथमिकता दें"
+
+#: includes/tools.php:31
+msgid "Global settings reset successfully. Post overrides were preserved."
+msgstr "वैश्विक सेटिंग्स सफलतापूर्वक रीसेट हुईं। पोस्ट ओवरराइड सुरक्षित हैं।"
+
+#: includes/admin.php:340
+msgid "Import settings"
+msgstr "सेटिंग्स आयात करें"
+
+#: includes/admin.php:251 includes/admin.php:312 includes/admin.php:314 includes/admin.php:316 includes/advanced.php:103 includes/advanced.php:35 includes/meta.php:34
+msgid "Inherit"
+msgstr "विरासत"
+
+#: includes/plugin-list.php:54
+msgid "Leaving a review is entirely optional."
+msgstr "समीक्षा देना पूरी तरह वैकल्पिक है।"
+
+#: includes/admin.php:37
+msgid "Light mode"
+msgstr "लाइट मोड"
+
+#: includes/admin.php:200
+msgid "Locked"
+msgstr "लॉक है"
+
+#: includes/admin.php:171
+msgid "Management"
+msgstr "प्रबंधन"
+
+#: includes/admin.php:161
+msgid "Menu"
+msgstr "मेनू"
+
+#: includes/advanced.php:219
+msgid "Multisite"
+msgstr "मल्टीसाइट"
+
+#: includes/plugin-list.php:58
+msgid "Need help?"
+msgstr "मदद चाहिए?"
+
+#: includes/advanced.php:288
+msgid "Next"
+msgstr "अगला"
+
+#: includes/admin.php:306
+msgid "No explicit role"
+msgstr "कोई स्पष्ट भूमिका नहीं"
+
+#: includes/advanced.php:226
+msgid "No known editor-switching plugins detected. This is not a full compatibility test."
+msgstr "कोई ज्ञात एडिटर-स्विचिंग प्लगइन नहीं मिला। यह पूर्ण संगतता परीक्षण नहीं है।"
+
+#: includes/advanced.php:252
+msgid "No recorded activity."
+msgstr "कोई गतिविधि दर्ज नहीं है।"
+
+#: includes/admin.php:352 includes/admin.php:36
+msgid "No unsaved changes"
+msgstr "कोई असहेजा बदलाव नहीं"
+
+#: includes/plugin-list.php:61
+msgid "No, keep active"
+msgstr "नहीं, सक्रिय रखें"
+
+#: includes/admin.php:201 includes/advanced.php:282
+msgid "Not active"
+msgstr "सक्रिय नहीं"
+
+#: includes/admin.php:366
+msgid "Official website"
+msgstr "आधिकारिक वेबसाइट"
+
+#: includes/admin.php:286
+msgid "Open a content list, select editable items, and choose an Editor rule from the Bulk actions menu. The Editor rule column shows the saved override."
+msgstr "सामग्री सूची खोलें, संपादन योग्य आइटम चुनें और Bulk actions में एडिटर नियम चुनें। एडिटर नियम कॉलम सहेजा गया ओवरराइड दिखाता है।"
+
+#: includes/admin.php:282
+msgid "Open my profile"
+msgstr "मेरी प्रोफ़ाइल खोलें"
+
+#: includes/advanced.php:283
+msgid "Open settings"
+msgstr "सेटिंग्स खोलें"
+
+#: includes/admin.php:263
+msgid "Optimize block CSS"
+msgstr "ब्लॉक CSS अनुकूलित करें"
+
+#: includes/advanced.php:239
+msgid "Optional local log of up to 50 settings and bulk events. No user names or content are recorded."
+msgstr "अधिकतम 50 सेटिंग्स और सामूहिक घटनाओं का वैकल्पिक स्थानीय लॉग। यूजर नाम या सामग्री दर्ज नहीं होती।"
+
+#: includes/admin.php:162 includes/admin.php:167
+msgid "Overview"
+msgstr "अवलोकन"
+
+#: includes/admin.php:337
+msgid "Paste exported JSON"
+msgstr "निर्यात किया JSON पेस्ट करें"
+
+#: includes/admin.php:28 includes/admin.php:311 includes/admin.php:322
+msgid "Per-post override"
+msgstr "पोस्ट-विशिष्ट ओवरराइड"
+
+#: includes/admin.php:323
+msgid "Per-post overrides are available in the editor meta box and take effect when the editor is reopened."
+msgstr "पोस्ट-विशिष्ट ओवरराइड एडिटर मेटा बॉक्स में उपलब्ध हैं और एडिटर दोबारा खोलने पर लागू होते हैं।"
+
+#: includes/admin.php:176 includes/admin.php:262
+msgid "Performance"
+msgstr "प्रदर्शन"
+
+#: includes/advanced.php:33
+msgid "Personal editor preference"
+msgstr "व्यक्तिगत एडिटर प्राथमिकता"
+
+#: includes/admin.php:30 includes/admin.php:315 includes/admin.php:322
+msgid "Personal preference"
+msgstr "व्यक्तिगत प्राथमिकता"
+
+#: includes/admin.php:362
+msgid "Plugin information and support"
+msgstr "प्लगइन जानकारी और सहायता"
+
+#: includes/admin.php:364
+msgid "Plugin page"
+msgstr "प्लगइन पेज"
+
+#: includes/advanced.php:279
+msgid "Plugin status"
+msgstr "प्लगइन स्थिति"
+
+#: includes/admin.php:299
+msgid "Post type"
+msgstr "पोस्ट प्रकार"
+
+#: includes/admin.php:33
+msgid "Post type preference"
+msgstr "पोस्ट प्रकार की प्राथमिकता"
+
+#: includes/admin.php:169 includes/admin.php:233
+msgid "Post types"
+msgstr "पोस्ट प्रकार"
+
+#: includes/advanced.php:222
+msgid "Potential editor conflicts detected"
+msgstr "संभावित एडिटर टकराव मिला"
+
+#: includes/admin.php:209 includes/admin.php:318
+msgid "Predicted editor"
+msgstr "अनुमानित एडिटर"
+
+#: includes/admin.php:229
+msgid "Prefer Classic Editor unless a more specific rule applies."
+msgstr "जब कोई अधिक विशिष्ट नियम न हो, क्लासिक एडिटर को प्राथमिकता दें।"
+
+#: includes/admin.php:222
+msgid "Prefer Classic on supported post types."
+msgstr "समर्थित पोस्ट प्रकारों पर क्लासिक को प्राथमिकता दें।"
+
+#: includes/admin.php:236
+msgid "Prefer Classic when enabled globally."
+msgstr "वैश्विक रूप से सक्षम होने पर क्लासिक को प्राथमिकता दें।"
+
+#: includes/admin.php:31
+msgid "Preset staged. Review and save to apply."
+msgstr "प्रीसेट तैयार है। लागू करने के लिए समीक्षा करें और सहेजें।"
+
+#: includes/admin.php:297
+msgid "Preview the current form rules for a hypothetical single-role user. No content or settings are changed."
+msgstr "एक काल्पनिक एकल-भूमिका यूजर के लिए वर्तमान फ़ॉर्म नियम देखें। कोई सामग्री या सेटिंग नहीं बदलती।"
+
+#: includes/advanced.php:287
+msgid "Previous"
+msgstr "पिछला"
+
+#: includes/admin.php:274
+msgid "Privacy & activity"
+msgstr "गोपनीयता और गतिविधि"
+
+#: includes/admin.php:205
+msgid "Quick actions"
+msgstr "त्वरित कार्रवाइयाँ"
+
+#: includes/admin.php:368 includes/plugin-list.php:55 includes/plugin-list.php:9
+msgid "Rate this plugin"
+msgstr "इस प्लगइन को रेट करें"
+
+#: includes/admin.php:199
+msgid "Registered roles"
+msgstr "पंजीकृत भूमिकाएँ"
+
+#: includes/advanced.php:38
+msgid "Remember last explicit switch"
+msgstr "अंतिम स्पष्ट स्विच याद रखें"
+
+#: includes/admin.php:339
+msgid "Replace current settings"
+msgstr "वर्तमान सेटिंग्स बदलें"
+
+#: includes/admin.php:263
+msgid "Requests separate core block styles on classic themes where supported. Global styles are retained."
+msgstr "जहाँ समर्थित हो क्लासिक थीम पर अलग कोर ब्लॉक स्टाइल का अनुरोध करता है। वैश्विक स्टाइल सुरक्षित रहते हैं।"
+
+#: includes/admin.php:345
+msgid "Reset global settings to defaults"
+msgstr "वैश्विक सेटिंग्स डिफ़ॉल्ट पर रीसेट करें"
+
+#: includes/admin.php:346
+msgid "Reset settings"
+msgstr "सेटिंग्स रीसेट करें"
+
+#: includes/admin.php:29
+msgid "Role rule"
+msgstr "भूमिका नियम"
+
+#: includes/admin.php:245
+msgid "Role rules override post type preferences. For users with multiple roles, the first explicit role rule applies."
+msgstr "भूमिका नियम पोस्ट प्रकार प्राथमिकता पर हावी होते हैं। कई भूमिकाओं वाले यूजर में पहला स्पष्ट भूमिका नियम लागू होता है।"
+
+#: includes/admin.php:321
+msgid "Rule priority"
+msgstr "नियम प्राथमिकता"
+
+#: includes/admin.php:177 includes/admin.php:209 includes/admin.php:296
+msgid "Rule simulator"
+msgstr "नियम सिमुलेटर"
+
+#: includes/admin.php:353
+msgid "Save changes"
+msgstr "बदलाव सहेजें"
+
+#: includes/advanced.php:39
+msgid "Saved per-post and role rules take priority. Remember mode stores your last toolbar or post-list editor selection on this site."
+msgstr "सहेजे गए पोस्ट और भूमिका नियम पहले लागू होते हैं। याद रखने का मोड इस साइट पर आपकी अंतिम टूलबार या पोस्ट-सूची एडिटर पसंद सहेजता है।"
+
+#: includes/admin.php:473 includes/advanced.php:279
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: includes/advanced.php:278
+msgid "Settings are managed independently on each active site. No network-wide rules are applied automatically."
+msgstr "हर सक्रिय साइट पर सेटिंग्स स्वतंत्र रूप से प्रबंधित हैं। कोई नेटवर्क-व्यापी नियम स्वतः लागू नहीं होता।"
+
+#: includes/admin.php:210 includes/admin.php:327
+msgid "Settings backup"
+msgstr "सेटिंग्स बैकअप"
+
+#: includes/advanced.php:244
+msgid "Settings changed"
+msgstr "सेटिंग्स बदली गईं"
+
+#: includes/tools.php:27
+msgid "Settings imported successfully."
+msgstr "सेटिंग्स सफलतापूर्वक आयात हुईं।"
+
+#: includes/tools.php:33
+msgid "Settings were not changed. Check the JSON format and confirm the action."
+msgstr "सेटिंग्स नहीं बदलीं। JSON प्रारूप जाँचें और कार्रवाई की पुष्टि करें।"
+
+#: includes/plugin-list.php:53
+msgid "Share your experience"
+msgstr "अपना अनुभव साझा करें"
+
+#: includes/admin.php:230
+msgid "Show secure editor-switch links and personal preferences. Turn off to lock both."
+msgstr "सुरक्षित एडिटर-स्विच लिंक और व्यक्तिगत प्राथमिकताएँ दिखाएँ। दोनों लॉक करने के लिए बंद करें।"
+
+#: includes/advanced.php:219
+msgid "Single site"
+msgstr "एकल साइट"
+
+#: includes/advanced.php:279
+msgid "Site"
+msgstr "साइट"
+
+#: includes/advanced.php:219
+msgid "Site mode"
+msgstr "साइट मोड"
+
+#: includes/admin.php:220
+msgid "Stage global preferences without changing saved role or post-specific overrides."
+msgstr "सहेजे गए भूमिका या पोस्ट-विशिष्ट ओवरराइड बदले बिना वैश्विक प्राथमिकताएँ तैयार करें।"
+
+#: includes/admin.php:275
+msgid "Store up to 50 settings-change and bulk-rule events on this site only."
+msgstr "अधिकतम 50 सेटिंग्स बदलाव और सामूहिक नियम घटनाएँ केवल इसी साइट पर रखें।"
+
+#: includes/admin.php:365 includes/plugin-list.php:8
+msgid "Support"
+msgstr "सहायता"
+
+#: includes/admin.php:198
+msgid "Supported post types"
+msgstr "समर्थित पोस्ट प्रकार"
+
+#: includes/admin.php:224
+msgid "Team choice"
+msgstr "टीम की पसंद"
+
+#: includes/admin.php:322
+msgid "Temporary editor switch"
+msgstr "अस्थायी एडिटर स्विच"
+
+#: includes/admin.php:27 includes/admin.php:313
+msgid "Temporary switch"
+msgstr "अस्थायी स्विच"
+
+#: includes/admin.php:200
+msgid "Temporary switching"
+msgstr "अस्थायी स्विचिंग"
+
+#: includes/advanced.php:218
+msgid "Theme type"
+msgstr "थीम प्रकार"
+
+#: includes/advanced.php:224
+msgid "These active plugins may affect editor selection. Test both editors before changing plugin activation."
+msgstr "ये सक्रिय प्लगइन एडिटर चयन प्रभावित कर सकते हैं। प्लगइन सक्रियता बदलने से पहले दोनों एडिटर का परीक्षण करें।"
+
+#: includes/advanced.php:241
+msgid "Time"
+msgstr "समय"
+
+#: includes/admin.php:174
+msgid "Tools"
+msgstr "उपकरण"
+
+#: includes/admin.php:35
+msgid "Unsaved changes"
+msgstr "असहेजे बदलाव"
+
+#: includes/admin.php:436
+msgid "Use Block"
+msgstr "ब्लॉक इस्तेमाल करें"
+
+#: includes/admin.php:427
+msgid "Use Classic"
+msgstr "क्लासिक इस्तेमाल करें"
+
+#: includes/admin.php:223
+msgid "Use core editor defaults."
+msgstr "कोर एडिटर की डिफ़ॉल्ट सेटिंग्स इस्तेमाल करें।"
+
+#: includes/admin.php:172 includes/admin.php:280
+msgid "User preferences"
+msgstr "यूजर प्राथमिकताएँ"
+
+#: includes/admin.php:305 includes/admin.php:322
+msgid "User role"
+msgstr "यूजर भूमिका"
+
+#: includes/admin.php:170 includes/admin.php:207 includes/admin.php:244
+msgid "User roles"
+msgstr "यूजर भूमिकाएँ"
+
+#: includes/admin.php:241
+msgid "When Classic preference and WooCommerce are active, prefer Classic for posts and the default editor for products."
+msgstr "क्लासिक प्राथमिकता और WooCommerce सक्रिय होने पर पोस्ट के लिए क्लासिक व उत्पादों के लिए डिफ़ॉल्ट एडिटर चुनें।"
+
+#: includes/admin.php:281
+msgid "When individual switching is allowed, users can choose a personal editor or remember their last explicit switch in their own profile. Post and role rules take priority."
+msgstr "व्यक्तिगत स्विचिंग की अनुमति होने पर यूजर अपनी प्रोफ़ाइल में व्यक्तिगत एडिटर चुन सकते हैं या अंतिम स्पष्ट स्विच याद रख सकते हैं। पोस्ट और भूमिका नियम पहले लागू होते हैं।"
+
+#: includes/admin.php:265
+msgid "Widgets editor"
+msgstr "विजेट्स एडिटर"
+
+#: includes/admin.php:201
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: includes/admin.php:322
+msgid "WooCommerce / post type preference"
+msgstr "WooCommerce / पोस्ट प्रकार प्राथमिकता"
+
+#: includes/admin.php:241
+msgid "WooCommerce Smart Mode"
+msgstr "WooCommerce स्मार्ट मोड"
+
+#: includes/admin.php:32
+msgid "WooCommerce smart mode"
+msgstr "WooCommerce स्मार्ट मोड"
+
+#: includes/admin.php:322
+msgid "WordPress and plugin compatibility"
+msgstr "WordPress और प्लगइन संगतता"
+
+#: includes/admin.php:185 includes/admin.php:223 includes/admin.php:269 includes/admin.php:34
+msgid "WordPress default"
+msgstr "WordPress डिफ़ॉल्ट"
+
+#: includes/admin.php:166
+msgid "Workspace"
+msgstr "कार्यक्षेत्र"
+
+#: includes/plugin-list.php:62
+msgid "Yes, deactivate"
+msgstr "हाँ, निष्क्रिय करें"
+
+#: includes/tools.php:8
+msgid "You do not have permission to manage these settings."
+msgstr "आपको इन सेटिंग्स को प्रबंधित करने की अनुमति नहीं है।"
+

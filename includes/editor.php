@@ -132,6 +132,14 @@ function desheelabs_editor_switch_decide_use_block_editor( $use_block_editor, $p
         return true;
     }
 
+    $personal = desheelabs_editor_switch_personal_preference();
+    if ( 'classic' === $personal ) {
+        return false;
+    }
+    if ( 'block' === $personal ) {
+        return true;
+    }
+
     if ( desheelabs_editor_switch_is_classic_enabled_for_post_type( $post_type ) ) {
         return false;
     }

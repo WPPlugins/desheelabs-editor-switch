@@ -1,28 +1,48 @@
 # Copyright (C) 2026 DesheeLabs
-# This file is distributed under the GPLv2 or later.
+# Distributed under GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DesheeLabs Editor Switch 1.3.0\n"
+"Project-Id-Version: DesheeLabs Editor Switch 1.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/desheelabs-editor-switch/\n"
-"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: desheelabs-editor-switch\n"
 
-#: includes/admin.php:186
+#: includes/advanced.php:282
+msgid "Active"
+msgstr ""
+
+#: includes/admin.php:178 includes/advanced.php:238
+msgid "Activity log"
+msgstr ""
+
+#: includes/tools.php:29
+msgid "Activity log cleared."
+msgstr ""
+
+#: includes/admin.php:224
+msgid "Allow individual editor selection."
+msgstr ""
+
+#: includes/admin.php:230
 msgid "Allow temporary editor switching"
 msgstr ""
 
-#: includes/admin.php:167
+#: includes/admin.php:200
 msgid "Allowed"
 msgstr ""
 
-#: includes/admin.php:178
+#: includes/admin.php:179 includes/admin.php:210
 msgid "Backup & reset"
 msgstr ""
 
-#: includes/admin.php:209 includes/admin.php:249 includes/admin.php:251
+#: includes/advanced.php:218
+msgid "Block"
+msgstr ""
+
+#: includes/admin.php:253 includes/admin.php:312 includes/admin.php:314 includes/admin.php:316 includes/advanced.php:101 includes/advanced.php:37
 msgid "Block (if supported)"
 msgstr ""
 
@@ -30,7 +50,7 @@ msgstr ""
 msgid "Block Editor"
 msgstr ""
 
-#: includes/admin.php:252
+#: includes/admin.php:317
 msgid "Block editor allowed by other plugins"
 msgstr ""
 
@@ -38,39 +58,91 @@ msgstr ""
 msgid "Block editor unavailable; WordPress decides the fallback."
 msgstr ""
 
-#: includes/admin.php:155
+#: includes/advanced.php:244
+msgid "Bulk editor rules"
+msgstr ""
+
+#: includes/admin.php:173 includes/admin.php:208 includes/admin.php:285
+msgid "Bulk management"
+msgstr ""
+
+#: includes/admin.php:187
 msgid "Choose how your team creates and edits content."
 msgstr ""
 
-#: includes/admin.php:221
+#: includes/admin.php:265
 msgid "Choose independently from the post editor preference."
 msgstr ""
 
-#: includes/admin.php:190
+#: includes/admin.php:234
 msgid "Choose where the Classic preference applies. Unchecked types use the WordPress default."
 msgstr ""
 
-#: includes/admin.php:208 includes/admin.php:249 includes/admin.php:251
+#: includes/admin.php:252 includes/admin.php:312 includes/admin.php:314 includes/admin.php:316 includes/advanced.php:36 includes/advanced.php:99
 msgid "Classic"
+msgstr ""
+
+#: includes/admin.php:186
+msgid "Classic & Block Editor Control"
+msgstr ""
+
+#: includes/advanced.php:218
+msgid "Classic / other"
 msgstr ""
 
 #: includes/admin.php:24
 msgid "Classic Editor"
 msgstr ""
 
-#: includes/admin.php:156
+#: includes/admin.php:222
+msgid "Classic first"
+msgstr ""
+
+#: includes/admin.php:185
 msgid "Classic preferred"
 msgstr ""
 
-#: includes/admin.php:224
+#: includes/admin.php:268
 msgid "Classic widgets"
 msgstr ""
 
-#: includes/admin.php:359
+#: includes/admin.php:445
 msgid "Clear Override"
 msgstr ""
 
-#: includes/admin.php:148 includes/admin.php:9 includes/meta.php:18
+#: includes/advanced.php:250
+msgid "Clear log"
+msgstr ""
+
+#: includes/plugin-list.php:46
+msgid "Close"
+msgstr ""
+
+#: includes/admin.php:175 includes/admin.php:190
+msgid "Compatibility"
+msgstr ""
+
+#: includes/advanced.php:214
+msgid "Compatibility & diagnostics"
+msgstr ""
+
+#: includes/admin.php:154 includes/admin.php:38
+msgid "Dark mode"
+msgstr ""
+
+#: includes/plugin-list.php:32
+msgid "Deactivate DesheeLabs Editor Switch? Your saved settings will be retained."
+msgstr ""
+
+#: includes/plugin-list.php:49
+msgid "Deactivate this plugin?"
+msgstr ""
+
+#: includes/advanced.php:30
+msgid "DesheeLabs Editor Preferences"
+msgstr ""
+
+#: includes/admin.php:153 includes/admin.php:9 includes/advanced.php:258 includes/meta.php:18
 msgid "DesheeLabs Editor Switch"
 msgstr ""
 
@@ -78,15 +150,31 @@ msgstr ""
 msgid "DesheeLabs Editor Switch Settings"
 msgstr ""
 
-#: includes/admin.php:168
+#: includes/advanced.php:277
+msgid "DesheeLabs Editor Switch — Network overview"
+msgstr ""
+
+#: includes/admin.php:201
 msgid "Detected"
 msgstr ""
 
-#: includes/admin.php:377
+#: includes/admin.php:360
+msgid "Developed by DesheeLabs"
+msgstr ""
+
+#: includes/admin.php:363
+msgid "Developer profile"
+msgstr ""
+
+#: includes/advanced.php:228
+msgid "Diagnostics are local and do not send site data externally."
+msgstr ""
+
+#: includes/admin.php:463
 msgid "Edit in Block (if supported)"
 msgstr ""
 
-#: includes/admin.php:377
+#: includes/admin.php:463
 msgid "Edit in Classic"
 msgstr ""
 
@@ -94,43 +182,75 @@ msgstr ""
 msgid "Editor Override"
 msgstr ""
 
-#: includes/admin.php:332
+#: includes/admin.php:418
 msgid "Editor Switch"
 msgstr ""
 
-#: includes/admin.php:184
+#: includes/plugin-list.php:50
+msgid "Editor Switch will stop managing editor preferences. Your saved settings will be retained."
+msgstr ""
+
+#: includes/admin.php:207 includes/admin.php:228
 msgid "Editor preference"
 msgstr ""
 
-#: includes/admin.php:173
+#: includes/admin.php:219
+msgid "Editor presets"
+msgstr ""
+
+#: includes/advanced.php:89
+msgid "Editor rule"
+msgstr ""
+
+#: includes/advanced.php:109
+msgid "Editor rule: Block"
+msgstr ""
+
+#: includes/advanced.php:108
+msgid "Editor rule: Classic"
+msgstr ""
+
+#: includes/advanced.php:110
+msgid "Editor rule: Inherit"
+msgstr ""
+
+#: includes/admin.php:168 includes/admin.php:189 includes/admin.php:208
 msgid "Editor rules"
 msgstr ""
 
-#: includes/admin.php:171
+#: includes/advanced.php:166
+msgid "Editor rules updated for %s items."
+msgstr ""
+
+#: includes/admin.php:159
 msgid "Editor settings navigation"
 msgstr ""
 
-#: includes/admin.php:154
-msgid "Editor workspace"
-msgstr ""
-
-#: includes/admin.php:185
+#: includes/admin.php:229
 msgid "Enable Classic Editor"
 msgstr ""
 
-#: includes/admin.php:235
+#: includes/admin.php:298
 msgid "Enable JavaScript to use the rule simulator."
 msgstr ""
 
-#: includes/admin.php:266
+#: includes/admin.php:275
+msgid "Enable local activity log"
+msgstr ""
+
+#: includes/advanced.php:241
+msgid "Event"
+msgstr ""
+
+#: includes/admin.php:332
 msgid "Export JSON"
 msgstr ""
 
-#: includes/admin.php:262
+#: includes/admin.php:328
 msgid "Export or restore global plugin settings. Individual post overrides are not included."
 msgstr ""
 
-#: includes/admin.php:223
+#: includes/admin.php:267
 msgid "Follow global editor"
 msgstr ""
 
@@ -142,103 +262,215 @@ msgstr ""
 msgid "Force Classic"
 msgstr ""
 
-#: includes/tools.php:29
+#: includes/tools.php:31
 msgid "Global settings reset successfully. Post overrides were preserved."
 msgstr ""
 
-#: includes/admin.php:274
+#: includes/admin.php:340
 msgid "Import settings"
 msgstr ""
 
-#: includes/admin.php:207 includes/admin.php:249 includes/admin.php:251 includes/meta.php:34
+#: includes/admin.php:251 includes/admin.php:312 includes/admin.php:314 includes/admin.php:316 includes/advanced.php:103 includes/advanced.php:35 includes/meta.php:34
 msgid "Inherit"
 msgstr ""
 
-#: includes/admin.php:167
+#: includes/plugin-list.php:54
+msgid "Leaving a review is entirely optional."
+msgstr ""
+
+#: includes/admin.php:37
+msgid "Light mode"
+msgstr ""
+
+#: includes/admin.php:200
 msgid "Locked"
 msgstr ""
 
-#: includes/admin.php:243
+#: includes/admin.php:171
+msgid "Management"
+msgstr ""
+
+#: includes/admin.php:161
+msgid "Menu"
+msgstr ""
+
+#: includes/advanced.php:219
+msgid "Multisite"
+msgstr ""
+
+#: includes/plugin-list.php:58
+msgid "Need help?"
+msgstr ""
+
+#: includes/advanced.php:288
+msgid "Next"
+msgstr ""
+
+#: includes/admin.php:306
 msgid "No explicit role"
 msgstr ""
 
-#: includes/admin.php:229 includes/admin.php:34
+#: includes/advanced.php:226
+msgid "No known editor-switching plugins detected. This is not a full compatibility test."
+msgstr ""
+
+#: includes/advanced.php:252
+msgid "No recorded activity."
+msgstr ""
+
+#: includes/admin.php:352 includes/admin.php:36
 msgid "No unsaved changes"
 msgstr ""
 
-#: includes/admin.php:168
+#: includes/plugin-list.php:61
+msgid "No, keep active"
+msgstr ""
+
+#: includes/admin.php:201 includes/advanced.php:282
 msgid "Not active"
 msgstr ""
 
-#: includes/admin.php:219
+#: includes/admin.php:366
+msgid "Official website"
+msgstr ""
+
+#: includes/admin.php:286
+msgid "Open a content list, select editable items, and choose an Editor rule from the Bulk actions menu. The Editor rule column shows the saved override."
+msgstr ""
+
+#: includes/admin.php:282
+msgid "Open my profile"
+msgstr ""
+
+#: includes/advanced.php:283
+msgid "Open settings"
+msgstr ""
+
+#: includes/admin.php:263
 msgid "Optimize block CSS"
 msgstr ""
 
-#: includes/admin.php:172
+#: includes/advanced.php:239
+msgid "Optional local log of up to 50 settings and bulk events. No user names or content are recorded."
+msgstr ""
+
+#: includes/admin.php:162 includes/admin.php:167
 msgid "Overview"
 msgstr ""
 
-#: includes/admin.php:271
+#: includes/admin.php:337
 msgid "Paste exported JSON"
 msgstr ""
 
-#: includes/admin.php:248 includes/admin.php:257 includes/admin.php:28
+#: includes/admin.php:28 includes/admin.php:311 includes/admin.php:322
 msgid "Per-post override"
 msgstr ""
 
-#: includes/admin.php:258
+#: includes/admin.php:323
 msgid "Per-post overrides are available in the editor meta box and take effect when the editor is reopened."
 msgstr ""
 
-#: includes/admin.php:176 includes/admin.php:218
+#: includes/admin.php:176 includes/admin.php:262
 msgid "Performance"
 msgstr ""
 
-#: includes/admin.php:236
+#: includes/advanced.php:33
+msgid "Personal editor preference"
+msgstr ""
+
+#: includes/admin.php:30 includes/admin.php:315 includes/admin.php:322
+msgid "Personal preference"
+msgstr ""
+
+#: includes/admin.php:362
+msgid "Plugin information and support"
+msgstr ""
+
+#: includes/admin.php:364
+msgid "Plugin page"
+msgstr ""
+
+#: includes/advanced.php:279
+msgid "Plugin status"
+msgstr ""
+
+#: includes/admin.php:299
 msgid "Post type"
 msgstr ""
 
-#: includes/admin.php:31
+#: includes/admin.php:33
 msgid "Post type preference"
 msgstr ""
 
-#: includes/admin.php:174 includes/admin.php:189
+#: includes/admin.php:169 includes/admin.php:233
 msgid "Post types"
 msgstr ""
 
-#: includes/admin.php:253
+#: includes/advanced.php:222
+msgid "Potential editor conflicts detected"
+msgstr ""
+
+#: includes/admin.php:209 includes/admin.php:318
 msgid "Predicted editor"
 msgstr ""
 
-#: includes/admin.php:185
+#: includes/admin.php:229
 msgid "Prefer Classic Editor unless a more specific rule applies."
 msgstr ""
 
-#: includes/admin.php:192
+#: includes/admin.php:222
+msgid "Prefer Classic on supported post types."
+msgstr ""
+
+#: includes/admin.php:236
 msgid "Prefer Classic when enabled globally."
 msgstr ""
 
-#: includes/admin.php:234
+#: includes/admin.php:31
+msgid "Preset staged. Review and save to apply."
+msgstr ""
+
+#: includes/admin.php:297
 msgid "Preview the current form rules for a hypothetical single-role user. No content or settings are changed."
 msgstr ""
 
-#: includes/admin.php:166
+#: includes/advanced.php:287
+msgid "Previous"
+msgstr ""
+
+#: includes/admin.php:274
+msgid "Privacy & activity"
+msgstr ""
+
+#: includes/admin.php:205
+msgid "Quick actions"
+msgstr ""
+
+#: includes/admin.php:368 includes/plugin-list.php:55 includes/plugin-list.php:9
+msgid "Rate this plugin"
+msgstr ""
+
+#: includes/admin.php:199
 msgid "Registered roles"
 msgstr ""
 
-#: includes/admin.php:273
+#: includes/advanced.php:38
+msgid "Remember last explicit switch"
+msgstr ""
+
+#: includes/admin.php:339
 msgid "Replace current settings"
 msgstr ""
 
-#: includes/admin.php:219
+#: includes/admin.php:263
 msgid "Requests separate core block styles on classic themes where supported. Global styles are retained."
 msgstr ""
 
-#: includes/admin.php:279
+#: includes/admin.php:345
 msgid "Reset global settings to defaults"
 msgstr ""
 
-#: includes/admin.php:280
+#: includes/admin.php:346
 msgid "Reset settings"
 msgstr ""
 
@@ -246,108 +478,188 @@ msgstr ""
 msgid "Role rule"
 msgstr ""
 
-#: includes/admin.php:201
+#: includes/admin.php:245
 msgid "Role rules override post type preferences. For users with multiple roles, the first explicit role rule applies."
 msgstr ""
 
-#: includes/admin.php:256
+#: includes/admin.php:321
 msgid "Rule priority"
 msgstr ""
 
-#: includes/admin.php:177 includes/admin.php:233
+#: includes/admin.php:177 includes/admin.php:209 includes/admin.php:296
 msgid "Rule simulator"
 msgstr ""
 
-#: includes/admin.php:229
+#: includes/admin.php:353
 msgid "Save changes"
 msgstr ""
 
-#: includes/admin.php:387
+#: includes/advanced.php:39
+msgid "Saved per-post and role rules take priority. Remember mode stores your last toolbar or post-list editor selection on this site."
+msgstr ""
+
+#: includes/admin.php:473 includes/advanced.php:279
 msgid "Settings"
 msgstr ""
 
-#: includes/admin.php:261
+#: includes/advanced.php:278
+msgid "Settings are managed independently on each active site. No network-wide rules are applied automatically."
+msgstr ""
+
+#: includes/admin.php:210 includes/admin.php:327
 msgid "Settings backup"
+msgstr ""
+
+#: includes/advanced.php:244
+msgid "Settings changed"
 msgstr ""
 
 #: includes/tools.php:27
 msgid "Settings imported successfully."
 msgstr ""
 
-#: includes/tools.php:31
+#: includes/tools.php:33
 msgid "Settings were not changed. Check the JSON format and confirm the action."
 msgstr ""
 
-#: includes/admin.php:186
-msgid "Show secure editor-switch links while editing content. Turn off to lock temporary switching."
+#: includes/plugin-list.php:53
+msgid "Share your experience"
 msgstr ""
 
-#: includes/admin.php:165
+#: includes/admin.php:230
+msgid "Show secure editor-switch links and personal preferences. Turn off to lock both."
+msgstr ""
+
+#: includes/advanced.php:219
+msgid "Single site"
+msgstr ""
+
+#: includes/advanced.php:279
+msgid "Site"
+msgstr ""
+
+#: includes/advanced.php:219
+msgid "Site mode"
+msgstr ""
+
+#: includes/admin.php:220
+msgid "Stage global preferences without changing saved role or post-specific overrides."
+msgstr ""
+
+#: includes/admin.php:275
+msgid "Store up to 50 settings-change and bulk-rule events on this site only."
+msgstr ""
+
+#: includes/admin.php:365 includes/plugin-list.php:8
+msgid "Support"
+msgstr ""
+
+#: includes/admin.php:198
 msgid "Supported post types"
 msgstr ""
 
-#: includes/admin.php:257
+#: includes/admin.php:224
+msgid "Team choice"
+msgstr ""
+
+#: includes/admin.php:322
 msgid "Temporary editor switch"
 msgstr ""
 
-#: includes/admin.php:250 includes/admin.php:27
+#: includes/admin.php:27 includes/admin.php:313
 msgid "Temporary switch"
 msgstr ""
 
-#: includes/admin.php:167
+#: includes/admin.php:200
 msgid "Temporary switching"
 msgstr ""
 
-#: includes/admin.php:33
+#: includes/advanced.php:218
+msgid "Theme type"
+msgstr ""
+
+#: includes/advanced.php:224
+msgid "These active plugins may affect editor selection. Test both editors before changing plugin activation."
+msgstr ""
+
+#: includes/advanced.php:241
+msgid "Time"
+msgstr ""
+
+#: includes/admin.php:174
+msgid "Tools"
+msgstr ""
+
+#: includes/admin.php:35
 msgid "Unsaved changes"
 msgstr ""
 
-#: includes/admin.php:350
+#: includes/admin.php:436
 msgid "Use Block"
 msgstr ""
 
-#: includes/admin.php:341
+#: includes/admin.php:427
 msgid "Use Classic"
 msgstr ""
 
-#: includes/admin.php:242 includes/admin.php:257
+#: includes/admin.php:223
+msgid "Use core editor defaults."
+msgstr ""
+
+#: includes/admin.php:172 includes/admin.php:280
+msgid "User preferences"
+msgstr ""
+
+#: includes/admin.php:305 includes/admin.php:322
 msgid "User role"
 msgstr ""
 
-#: includes/admin.php:175 includes/admin.php:200
+#: includes/admin.php:170 includes/admin.php:207 includes/admin.php:244
 msgid "User roles"
 msgstr ""
 
-#: includes/admin.php:197
+#: includes/admin.php:241
 msgid "When Classic preference and WooCommerce are active, prefer Classic for posts and the default editor for products."
 msgstr ""
 
-#: includes/admin.php:221
+#: includes/admin.php:281
+msgid "When individual switching is allowed, users can choose a personal editor or remember their last explicit switch in their own profile. Post and role rules take priority."
+msgstr ""
+
+#: includes/admin.php:265
 msgid "Widgets editor"
 msgstr ""
 
-#: includes/admin.php:168
+#: includes/admin.php:201
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/admin.php:257
+#: includes/admin.php:322
 msgid "WooCommerce / post type preference"
 msgstr ""
 
-#: includes/admin.php:197
+#: includes/admin.php:241
 msgid "WooCommerce Smart Mode"
 msgstr ""
 
-#: includes/admin.php:30
+#: includes/admin.php:32
 msgid "WooCommerce smart mode"
 msgstr ""
 
-#: includes/admin.php:257
+#: includes/admin.php:322
 msgid "WordPress and plugin compatibility"
 msgstr ""
 
-#: includes/admin.php:156 includes/admin.php:225 includes/admin.php:32
+#: includes/admin.php:185 includes/admin.php:223 includes/admin.php:269 includes/admin.php:34
 msgid "WordPress default"
+msgstr ""
+
+#: includes/admin.php:166
+msgid "Workspace"
+msgstr ""
+
+#: includes/plugin-list.php:62
+msgid "Yes, deactivate"
 msgstr ""
 
 #: includes/tools.php:8

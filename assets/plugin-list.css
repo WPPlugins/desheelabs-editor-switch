@@ -1,0 +1,19 @@
+#desheelabs-deactivate-dialog:not([open]){display:none}
+#desheelabs-deactivate-dialog{box-sizing:border-box;width:min(480px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;margin:auto;border:1px solid #dce5e7;border-radius:18px;background:#fff;color:#17333d;box-shadow:0 20px 80px #102a4150;overflow:auto;font:inherit}
+#desheelabs-deactivate-dialog::backdrop{background:#102d3ab3}
+#desheelabs-deactivate-dialog .desheelabs-dialog-head{display:flex;align-items:center;gap:10px;padding:18px 22px;color:#e7f8f5;background:#102f3c}
+#desheelabs-deactivate-dialog .desheelabs-dialog-head>.dashicons{background:#24525c;border-radius:8px;padding:8px;color:#9be3d5}
+#desheelabs-deactivate-dialog .desheelabs-dialog-close{margin-inline-start:auto;border:0;background:transparent;color:#fff;font-size:25px;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
+#desheelabs-deactivate-dialog .desheelabs-dialog-body{padding:22px}
+#desheelabs-deactivate-dialog h2{font-size:22px;line-height:1.3;margin:0 0 12px;color:#17333d}
+#desheelabs-deactivate-dialog p{margin:0 0 12px;line-height:1.65}
+#desheelabs-deactivate-dialog .desheelabs-dialog-review{display:flex;gap:12px;background:#edf7f5;padding:14px;border:1px solid #d8ebe7;border-radius:12px;margin:18px 0}
+#desheelabs-deactivate-dialog .desheelabs-dialog-review>.dashicons{color:#8c661d;font-size:24px;width:24px;height:24px}
+#desheelabs-deactivate-dialog .desheelabs-dialog-review p{margin:4px 0}
+#desheelabs-deactivate-dialog .desheelabs-dialog-support{margin:0;overflow-wrap:anywhere}
+#desheelabs-deactivate-dialog .desheelabs-dialog-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:15px 22px;border-top:1px solid #e3ebec;background:#f8fafb}
+#desheelabs-deactivate-dialog .button{min-height:42px;padding:5px 15px;white-space:normal}
+#desheelabs-deactivate-dialog .desheelabs-dialog-confirm{background:#ae302b;color:#fff;border-color:#ae302b}
+#desheelabs-deactivate-dialog .desheelabs-dialog-confirm:hover{background:#8d2522;color:#fff}
+#desheelabs-deactivate-dialog :focus-visible{outline:2px solid #2271b1;outline-offset:3px}
+@media(max-width:480px){#desheelabs-deactivate-dialog .desheelabs-dialog-head,#desheelabs-deactivate-dialog .desheelabs-dialog-body,#desheelabs-deactivate-dialog .desheelabs-dialog-actions{padding:14px}#desheelabs-deactivate-dialog .desheelabs-dialog-actions .button{flex:1 1 100%}}
