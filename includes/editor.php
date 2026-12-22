@@ -24,12 +24,6 @@ function desheelabs_editor_switch_is_classic_enabled_for_post_type( $post_type )
     $map = desheelabs_editor_switch_get_option_cached( 'desheelabs_editor_post_type_status', array() );
     $map = is_array( $map ) ? $map : array();
 
-    $types = desheelabs_editor_switch_get_supported_post_types();
-    $defaults = array();
-    foreach ( $types as $type_name => $type_obj ) {
-        $defaults[ $type_name ] = 1;
-    }
-    $map = wp_parse_args( $map, $defaults );
 
     if ( ! is_string( $post_type ) || $post_type === '' ) {
         return true;
@@ -48,15 +42,15 @@ function desheelabs_editor_switch_user_override_editor() {
         return '';
     }
 
-    if ( ! isset( $_GET['desheelabs-editor'] ) ) {
+    if ( ! isset( $_GET['desheelabs-editor'] ) || ! is_string( $_GET['desheelabs-editor'] ) ) {
         return '';
     }
 
-    if ( ! is_user_logged_in() || ! current_user_can( 'edit_posts' ) ) {
+    if ( ! is_user_logged_in() ) {
         return '';
     }
 
-    if ( ! isset( $_GET['desheelabs_editor_nonce'] ) ) {
+    if ( ! isset( $_GET['desheelabs_editor_nonce'] ) || ! is_string( $_GET['desheelabs_editor_nonce'] ) ) {
         return '';
     }
 
@@ -86,7 +80,7 @@ function desheelabs_editor_switch_get_current_user_role_preference() {
     $rules = is_array( $rules ) ? $rules : array();
 
     foreach ( (array) $user->roles as $role ) {
-        if ( isset( $rules[ $role ] ) ) {
+        if ( isset( $rules[ $role ] ) && is_string( $rules[ $role ] ) ) {
             $val = strtolower( (string) $rules[ $role ] );
             if ( $val === 'classic' || $val === 'block' ) {
                 return $val;
@@ -99,7 +93,7 @@ function desheelabs_editor_switch_get_current_user_role_preference() {
 
 function desheelabs_editor_switch_get_per_post_override( $post_id ) {
     $val = get_post_meta( $post_id, '_desheelabs_editor_override', true );
-    $val = strtolower( (string) $val );
+    $val = is_string( $val ) ? strtolower( $val ) : '';
     if ( $val === 'classic' || $val === 'block' ) {
         return $val;
     }
@@ -107,7 +101,12 @@ function desheelabs_editor_switch_get_per_post_override( $post_id ) {
 }
 
 function desheelabs_editor_switch_decide_use_block_editor( $use_block_editor, $post_type = '', $post_id = 0 ) {
-    $override = desheelabs_editor_switch_user_override_editor();
+    // Never override core or third-party compatibility restrictions.
+    if ( ! $use_block_editor ) {
+        return false;
+    }
+
+    $override = $post_id && current_user_can( 'edit_post', $post_id ) ? desheelabs_editor_switch_user_override_editor() : '';
     if ( $override === 'classic' ) {
         return false;
     }
@@ -146,12 +145,8 @@ function desheelabs_editor_switch_toggle_for_post( $use_block_editor, $post ) {
         return desheelabs_editor_switch_decide_use_block_editor( $use_block_editor, $post_type, $post->ID );
     }
 
-    return desheelabs_editor_switch_decide_use_block_editor( $use_block_editor, '', 0 );
-}
-
-function desheelabs_editor_switch_toggle_for_post_type( $use_block_editor, $post_type ) {
-    return desheelabs_editor_switch_decide_use_block_editor( $use_block_editor, $post_type, 0 );
+    return $use_block_editor;
 }
 
 add_filter( 'use_block_editor_for_post', 'desheelabs_editor_switch_toggle_for_post', 10, 2 );
-add_filter( 'use_block_editor_for_post_type', 'desheelabs_editor_switch_toggle_for_post_type', 10, 2 );
+// Apply the final policy at the post level so core type checks remain authoritative.

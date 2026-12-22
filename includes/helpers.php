@@ -5,13 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function desheelabs_editor_switch_get_option_cached( $name, $default = false ) {
-    static $cache = array();
-    if ( array_key_exists( $name, $cache ) ) {
-        return $cache[ $name ];
-    }
-
-    $cache[ $name ] = get_option( $name, $default );
-    return $cache[ $name ];
+    // WordPress already caches options and handles invalidation and blog switching.
+    return get_option( $name, $default );
 }
 
 function desheelabs_editor_switch_get_supported_post_types() {

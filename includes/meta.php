@@ -48,7 +48,7 @@ function desheelabs_editor_switch_save_meta_box( $post_id, $post ) {
         return;
     }
 
-    if ( ! isset( $_POST['desheelabs_editor_override_nonce'] ) ) {
+    if ( ! isset( $_POST['desheelabs_editor_override_nonce'] ) || ! is_string( $_POST['desheelabs_editor_override_nonce'] ) ) {
         return;
     }
 
@@ -62,7 +62,14 @@ function desheelabs_editor_switch_save_meta_box( $post_id, $post ) {
         return;
     }
 
-    $val = isset( $_POST['desheelabs_editor_override'] ) ? strtolower( sanitize_text_field( wp_unslash( $_POST['desheelabs_editor_override'] ) ) ) : '';
+    if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || ! isset( $_POST['desheelabs_editor_override'] ) || ! is_string( $_POST['desheelabs_editor_override'] ) ) {
+        return;
+    }
+
+    $val = strtolower( sanitize_text_field( wp_unslash( $_POST['desheelabs_editor_override'] ) ) );
+    if ( ! in_array( $val, array( '', 'classic', 'block' ), true ) ) {
+        return;
+    }
     if ( $val === 'classic' || $val === 'block' ) {
         update_post_meta( $post_id, '_desheelabs_editor_override', $val );
     } else {
